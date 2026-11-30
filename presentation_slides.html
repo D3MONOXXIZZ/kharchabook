@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KharchaBook — Assignment 4 Project Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card-dark: #1e293b;
+      --bg-light: #f8fafc;
+      --card-light: #ffffff;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-light: #60a5fa;
+      --emerald: #10b981;
+      --coral: #ef4444;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #090d16;
+      color: var(--text-dark);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #presentation-container {
+      width: 95vw;
+      max-width: 1400px;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-light);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 40px 56px;
+      flex-direction: column;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide.dark-slide {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.995); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Top Bar */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border-color);
+    }
+
+    .dark-slide .slide-header {
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .uni-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .dark-slide .uni-badge {
+      color: var(--primary-light);
+    }
+
+    .slide-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+    }
+
+    .dark-slide .slide-title {
+      color: #ffffff;
+    }
+
+    /* Layout Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+      height: calc(100% - 70px);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+      height: calc(100% - 70px);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      flex: 1;
+      height: calc(100% - 70px);
+    }
+
+    .grid-screenshot {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 32px;
+      flex: 1;
+      height: calc(100% - 70px);
+      align-items: center;
+    }
+
+    .card {
+      background: var(--card-light);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+    }
+
+    .dark-slide .card {
+      background: var(--bg-card-dark);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: var(--text-light);
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dark-slide .card h3 {
+      color: var(--primary-light);
+    }
+
+    .card p, .card li {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .dark-slide .card p, .dark-slide .card li {
+      color: #cbd5e1;
+    }
+
+    .card ul {
+      padding-left: 20px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #eff6ff;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    /* Images */
+    .screenshot-frame {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      height: 100%;
+      max-height: 440px;
+    }
+
+    .screenshot-frame img {
+      height: 100%;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+      border: 2px solid #cbd5e1;
+      object-fit: contain;
+    }
+
+    /* Controls Bar */
+    #controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 95vw;
+      max-width: 1400px;
+      margin-top: 14px;
+      padding: 0 10px;
+    }
+
+    .nav-btn {
+      background: #1e293b;
+      color: white;
+      border: 1px solid #334155;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    #slide-indicator {
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .progress-bar-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    #progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 6.66%;
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="presentation-container">
+    
+    <!-- Slide 1: Title -->
+    <div class="slide dark-slide active">
+      <div class="slide-header">
+        <span class="uni-badge">Bahria University Islamabad • Department of Computer Science</span>
+        <span style="font-size: 12px; color: #94a3b8; font-weight: 600;">MAD BS-IT 6A • Assignment 4</span>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+        <span class="badge-pill" style="background: rgba(37,99,235,0.2); color: #93c5fd; width: fit-content;">FINAL PROJECT PRESENTATION</span>
+        <h1 style="font-size: 52px; font-weight: 800; color: #ffffff; letter-spacing: -1.5px; margin: 8px 0 12px 0;">KharchaBook</h1>
+        <p style="font-size: 20px; color: #cbd5e1; max-width: 850px; line-height: 1.4; margin-bottom: 32px;">
+          A Tailor-Made Student Expense Manager Built with Flutter 3.x & Supabase Cloud PostgreSQL
+        </p>
+        
+        <div class="grid-2" style="max-height: 180px; gap: 20px;">
+          <div class="card">
+            <h3>👥 Presenters & Group Members</h3>
+            <p><b>1. Zain Kashif</b> — Enrollment: <b>01-135232-107</b> (Lead Developer & Cloud Architect)</p>
+            <p><b>2. Huraira Minhas</b> — Enrollment: <b>01-135232-030</b> (UI Specialist & QA Engineer)</p>
+            <p style="color: #94a3b8; font-size: 12px; margin-top: 4px;">Class: BS-IT 6A • Fall 2026 Semester</p>
+          </div>
+          <div class="card">
+            <h3 style="color: #10b981;">🚀 Project Deliverables Ready</h3>
+            <p>✔ 8 Complete Screens with Dual Theming (Editorial Pastel & OLED Dark)</p>
+            <p>✔ Supabase Cloud PostgreSQL Backend (AWS ap-south-1 Mumbai) with RLS</p>
+            <p>✔ 80% & 100% Budget Notification Engine + 16/16 Automated Tests Passed</p>
+            <p>✔ Standalone Release APK: <b>KharchaBook-v1.0-release.apk</b> (53.7 MB)</p>
+          </div>
+        </div>
+      </div>
+      <div class="progress-bar-container"><div id="progress-bar"></div></div>
+    </div>
+
+    <!-- Slide 2: Introduction -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Project Foundation</span>
+          <h2 class="slide-title">1. Introduction & Purpose of KharchaBook</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 2 / 15</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>The Student Finance Dilemma</h3>
+          <p><b>Generic Budgeting Tools Fail Undergrads:</b> Apps like Mint, YNAB, or commercial banking portals are bloated with credit score tracking, mortgages, stock portfolios, and tax filings that do not apply to students.</p>
+          <p><b>The Cashflow Reality:</b> University students live on fixed monthly allowances (PKR 10,000–25,000) or hostel mess stipends. Daily cash is spent on frequent micro-transactions: canteen samosa/chai, rickshaws, and campus photocopying.</p>
+          <p><b>The 20th-of-the-Month Collapse:</b> Without proactive pacing, students exhaust their funds 10 days before month-end and are forced to borrow or compromise their daily meals.</p>
+        </div>
+        <div class="card">
+          <h3 style="color: #10b981;">The KharchaBook Solution</h3>
+          <p><b>1. Sub-10-Second Expense Entry:</b> Hero numeric keypad with one-tap quick increment chips (+50, +100, +500, +1000) makes logging frictionless.</p>
+          <p><b>2. 9 Authentic Student Categories:</b> Cafeteria & Food, Metro & Transit, Hostel & Mess, Print & Photocopy, Medicine, Gaming & Fun, Pocket Money, Academic Gig, and Misc.</p>
+          <p><b>3. Daily Safe-Pace Line:</b> Automatically computes <i>(Allowance / Days in Month)</i> and warns students when daily spending exceeds this pace.</p>
+          <p><b>4. Proactive Threshold Warnings:</b> Fired at 80% and 100% threshold consumption before money runs out.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Problem Statement & Objectives -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Requirements</span>
+          <h2 class="slide-title">2. Problem Statement & Project Objectives</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 3 / 15</span>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="border-left: 4px solid var(--coral);">
+          <h3 style="color: var(--coral);">Problem Statement</h3>
+          <p>Undergraduate university students frequently struggle to manage their monthly allowances due to untracked daily cash spending on campus food, transport, and semester printing. Without a fast, student-centered tool, they lack visibility into their burn rate, leading to early allowance depletion and academic stress.</p>
+          <h3 style="margin-top: 14px;">Target Audience Profile</h3>
+          <p>• <b>Hostel Students:</b> Managing mess bills, grocery shares, and late-night study snacks.</p>
+          <p>• <b>Day Scholars / Commuters:</b> Tracking metro card recharges, bus fares, and fuel.</p>
+          <p>• <b>Undergraduate Cohorts (BS-IT):</b> Balancing semester photocopy dues and lab manual fees.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--primary);">
+          <h3>Project Objectives (O1 – O5)</h3>
+          <p><b>• O1 — Frictionless Logging:</b> Create expenses/incomes in under 10 seconds with quick chips and student categories.</p>
+          <p><b>• O2 — Real-Time Visual Insights:</b> Interactive weekday spending trend bar chart with safe-pace limit line and circular Dot Matrix breakdown.</p>
+          <p><b>• O3 — Search & Filtering:</b> Instant debounced search by title, note, or category, paired with horizontal calendar day-filtering.</p>
+          <p><b>• O4 — Budget Alerts:</b> Background local notifications fired when total spending reaches 80% (Warning) and 100% (Exceeded) limits.</p>
+          <p><b>• O5 — Cloud Security:</b> Supabase PostgreSQL persistence with Row-Level Security (RLS) guaranteeing absolute student privacy.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: System Architecture -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Methodologies</span>
+          <h2 class="slide-title">3. System Architecture & Technical Stack</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 4 / 15</span>
+      </div>
+      <div class="grid-4" style="height: calc(100% - 130px);">
+        <div class="card">
+          <h3>Presentation</h3>
+          <p><b>Flutter 3.x</b></p>
+          <p>• 8 Feature Screens</p>
+          <p>• Dual-Theme Styling</p>
+          <p>• Arched Floating Dock</p>
+          <p>• fl_chart Visualizers</p>
+          <p>• Custom Vector Art</p>
+        </div>
+        <div class="card">
+          <h3>State Layer</h3>
+          <p><b>Provider 6.1.2</b></p>
+          <p>• ExpenseProvider</p>
+          <p>• AuthProvider</p>
+          <p>• Unidirectional Data Flow</p>
+          <p>• Scoped Dependency</p>
+          <p>• Reactive Updates</p>
+        </div>
+        <div class="card">
+          <h3>Domain Layer</h3>
+          <p><b>Pure Dart</b></p>
+          <p>• Expense & Category</p>
+          <p>• MonthlyBudgetSummary</p>
+          <p>• Abstract Repositories</p>
+          <p>• Zero DB Coupling</p>
+        </div>
+        <div class="card">
+          <h3>Data & Cloud</h3>
+          <p><b>Supabase PostgreSQL</b></p>
+          <p>• Cloud DB (ap-south-1)</p>
+          <p>• GoTrue JWT Auth</p>
+          <p>• Row-Level Security</p>
+          <p>• SQL Triggers</p>
+          <p>• Local Notifications</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px; padding: 12px 20px;">
+        <p style="margin: 0; font-size: 12px; color: var(--text-dark);">
+          <b>Key Dependencies:</b> <code>provider: ^6.1.2</code>, <code>supabase_flutter: ^2.8.0</code>, <code>fl_chart: ^0.70.2</code>, <code>flutter_local_notifications: ^18.0.1</code>, <code>app_links: ^6.3.2</code>, <code>google_fonts: ^6.2.1</code>
+        </p>
+      </div>
+    </div>
+
+    <!-- Slide 5: Database & Security -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Backend & Security</span>
+          <h2 class="slide-title">4. Database Design & Supabase Cloud Security</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 5 / 15</span>
+      </div>
+      <div class="grid-3" style="height: calc(100% - 130px);">
+        <div class="card">
+          <h3>public.categories</h3>
+          <p class="badge-pill">9 Seeded Records</p>
+          <p>• <code>id: int4</code> (PK, Identity)</p>
+          <p>• <code>name: text</code> (NOT NULL)</p>
+          <p>• <code>icon, color_hex: text</code></p>
+          <p>• <code>type: 'expense'|'income'</code></p>
+          <p style="color: var(--emerald); font-weight: 700;">RLS: Public Read (USING true)</p>
+        </div>
+        <div class="card">
+          <h3>public.profiles</h3>
+          <p class="badge-pill">Student Identity</p>
+          <p>• <code>id: uuid</code> (FK -> auth.users)</p>
+          <p>• <code>full_name, avatar_url</code></p>
+          <p>• <code>monthly_budget: numeric</code> (15k)</p>
+          <p>• <code>created_at, updated_at</code></p>
+          <p style="color: var(--primary); font-weight: 700;">RLS: auth.uid() = id</p>
+        </div>
+        <div class="card">
+          <h3>public.expenses</h3>
+          <p class="badge-pill">Financial Records</p>
+          <p>• <code>id: uuid</code> (PK, gen_random)</p>
+          <p>• <code>user_id: uuid</code> (FK -> profiles)</p>
+          <p>• <code>category_id: int4</code> (FK)</p>
+          <p>• <code>title, amount, date, note</code></p>
+          <p style="color: var(--coral); font-weight: 700;">RLS: auth.uid() = user_id</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px; border-left: 4px solid var(--emerald); padding: 12px 20px;">
+        <p style="margin: 0; font-size: 12px; color: var(--text-dark);">
+          <b>Key Cloud Innovation (Solving the Localhost Trap):</b> Deployed PostgreSQL trigger <code>on_auth_user_auto_confirm</code> setting <code>NEW.email_confirmed_at = now()</code> on user insert. Coupled with Android deep linking (<code>io.supabase.kharchabook://</code>), students never get trapped on broken localhost email redirects.
+        </p>
+      </div>
+    </div>
+
+    <!-- Slide 6: Navigation Flow -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">User Journey</span>
+          <h2 class="slide-title">5. Application Flow & Screen Navigation</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 6 / 15</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Splash & Auth (S1-S3)</h3>
+          <p>• 2s branded splash screen.</p>
+          <p>• Auto-evaluates GoTrue JWT session.</p>
+          <p>• Redirects to Dashboard if logged in, or Login/Register if fresh.</p>
+          <p>• Error banner for invalid credentials.</p>
+        </div>
+        <div class="card">
+          <h3>2. Main Shell (S4, S6, S8)</h3>
+          <p>• <code>IndexedStack</code> preserves screen scroll state across 4 tabs.</p>
+          <p>• Tab 0: Dashboard (Hero Card & Feed)</p>
+          <p>• Tab 1: Analytics (Pace Bar Chart)</p>
+          <p>• Tab 2: Ledger (History & Search)</p>
+          <p>• Tab 3: Profile (Themes & Budget)</p>
+        </div>
+        <div class="card">
+          <h3>3. Arched Dock & Modals</h3>
+          <p>• Floating dock with custom cubic Bezier arched curve.</p>
+          <p>• Elevated '+' button opens Add/Edit modal sheet from any screen.</p>
+          <p>• Tap any transaction tile to open in Edit Mode with deletion safeguards.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: UI Showcase - Splash & Dashboard -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Screenshots</span>
+          <h2 class="slide-title">6. UI Showcase: Splash & Dashboard (Editorial Pastel)</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 7 / 15</span>
+      </div>
+      <div class="grid-screenshot">
+        <div class="screenshot-frame">
+          <img src="screenshots/Screenshot_20261110-025927.png" alt="S1 Splash Screen">
+          <img src="screenshots/Screenshot_20261110-025806.png" alt="S4 Dashboard">
+        </div>
+        <div class="card">
+          <h3>Visual Architecture & Dashboard Features</h3>
+          <p><b>• Screen S1 — Splash Screen:</b> Features handcrafted editorial vector art of a student study desk (laptop, semester textbooks, university chai mug). Pre-warms assets and automatically routes based on active Supabase GoTrue session.</p>
+          <p><b>• Editorial Pastel Theme:</b> Light default mode built with warm off-white canvas (#FBFBFD), crisp black typography (#141416), and semantic pastel containers.</p>
+          <p><b>• Buttercup Yellow Hero Card:</b> Displays real-time remaining allowance (Rs. 6,670), percentage consumed gauge (55%), and instant 'Edit Budget' pill dialog.</p>
+          <p><b>• Weekly Calendar Strip:</b> Interactive horizontal day-picker widget allowing one-tap day filtering.</p>
+          <p><b>• Arched Floating Navigation Dock:</b> Bespoke CustomPainter dock using smooth cubic Bezier curves with an elevated 52x52 action button (+).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8: UI Showcase - Ledger & Analytics -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Screenshots</span>
+          <h2 class="slide-title">7. UI Showcase: Transaction Ledger & Spending Analytics</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 8 / 15</span>
+      </div>
+      <div class="grid-screenshot">
+        <div class="screenshot-frame">
+          <img src="screenshots/Screenshot_20261110-025815.png" alt="S4/S8 Feed">
+          <img src="screenshots/Screenshot_20261110-025822.png" alt="S6 Trend Chart">
+        </div>
+        <div class="card">
+          <h3>Chronological Feed & Dynamic Trend Analytics</h3>
+          <p><b>• Screen S4/S8 — Grouped Transaction Feed:</b> Automatically groups expenses under relative date headers ('Yesterday', 'Sunday, Nov 8'). Shows category avatars, notes, and color-coded amounts (emerald for income, ink-black for expense).</p>
+          <p><b>• Tap-to-Edit Interaction:</b> Tapping any transaction tile seamlessly navigates into AddEditExpenseScreen with pre-filled parameters and deletion safeguards.</p>
+          <p><b>• Screen S6 — Daily Spending Trend Bar Chart:</b> Built using fl_chart. Automatically aggregates spending across weekdays (Mon-Sun) and calculates daily average burn rate.</p>
+          <p><b>• Safe-Pace Budget Indicator Line:</b> Dashed horizontal reference line represents safe daily spending pace (Monthly Allowance / 30 days).</p>
+          <p><b>• Spike Detection:</b> Bars crossing the daily threshold light up in bold coral/red to instantly warn students of overspending.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9: UI Showcase - Breakdown & OLED Dark -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Screenshots</span>
+          <h2 class="slide-title">8. UI Showcase: Dot Matrix Breakdown & OLED Dark Mode</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 9 / 15</span>
+      </div>
+      <div class="grid-screenshot">
+        <div class="screenshot-frame">
+          <img src="screenshots/Screenshot_20261110-030355.png" alt="S6 Breakdown">
+          <img src="screenshots/Screenshot_20261110-030421.png" alt="S4 Dark Mode">
+        </div>
+        <div class="card">
+          <h3>Tactile Breakdown & Dual-Theme System</h3>
+          <p><b>• Renamed 'Breakdown' Section:</b> Replaced generic corporate pie charts with a bespoke tactile circular Dot Matrix chart displaying discrete colored dots representing category shares.</p>
+          <p><b>• Dual KPI Summary Cards:</b> Side-by-side total income (Rs. 19,000) and total outcome (Rs. 8,330) with mini category status dials.</p>
+          <p><b>• OLED Dark Neo-Fintech Mode:</b> Engineered for true OLED power savings (#0A0B0E canvas) and late-night study sessions in hostel rooms.</p>
+          <p><b>• Electric Volt Lime Accents:</b> High-contrast Volt Lime (#D4FF00) accents provide instant readability with zero eye fatigue.</p>
+          <p><b>• Instant Runtime Switching:</b> Toggle between Editorial Pastel and OLED Dark inside Settings with immediate reactive re-rendering across all widgets.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 10: Local Notifications -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Proactive Alerts</span>
+          <h2 class="slide-title">9. Local Budget Threshold Notification Engine</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 10 / 15</span>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="border-left: 4px solid var(--primary);">
+          <h3>⚠️ 80% Warning Notification</h3>
+          <p><b>• Trigger:</b> Cumulative spent >= 0.80 × Monthly Budget</p>
+          <p><b>• Title:</b> <code>⚠️ Budget Alert: 80% Spent</code></p>
+          <p><b>• Body:</b> <i>"You have spent Rs. 12,000 out of your Rs. 15,000 monthly limit."</i></p>
+          <p><b>• Urgency:</b> High importance banner with system vibration.</p>
+          <p><b>• Purpose:</b> Early-warning trigger before the final 10 days of the month to curb discretionary canteen and entertainment spending.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--coral);">
+          <h3 style="color: var(--coral);">🚨 100% Exceeded Critical Alert</h3>
+          <p><b>• Trigger:</b> Cumulative spent >= 1.00 × Monthly Budget</p>
+          <p><b>• Title:</b> <code>🚨 Budget Exceeded!</code></p>
+          <p><b>• Body:</b> <i>"You have crossed your monthly budget limit of Rs. 15,000! Total spent: Rs. 15,350."</i></p>
+          <p><b>• Urgency:</b> Maximum importance heads-up banner with persistent sound.</p>
+          <p><b>• UI Sync:</b> Turns dashboard badge red and highlights red spikes in charts.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px; border-left: 4px solid var(--emerald); padding: 12px 20px;">
+        <p style="margin: 0; font-size: 12px; color: var(--text-dark);">
+          <b>Architectural Test Safeguard:</b> Fortified with non-blocking <code>try/catch</code> wrappers in <code>NotificationService</code>. Automated test runners never throw <code>LateInitializationError</code>, and devices with disabled notifications run smoothly.
+        </p>
+      </div>
+    </div>
+
+    <!-- Slide 11: QA & Testing -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Verification</span>
+          <h2 class="slide-title">10. Quality Assurance & Verification Results</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 11 / 15</span>
+      </div>
+      <div class="grid-3" style="height: 140px;">
+        <div class="card" style="align-items: center; justify-content: center; text-align: center;">
+          <h1 style="font-size: 38px; color: var(--primary); font-weight: 800;">0 Issues</h1>
+          <p style="font-weight: 700; color: var(--emerald);">flutter analyze</p>
+        </div>
+        <div class="card" style="align-items: center; justify-content: center; text-align: center;">
+          <h1 style="font-size: 38px; color: var(--emerald); font-weight: 800;">16 / 16</h1>
+          <p style="font-weight: 700; color: var(--emerald);">flutter test (100% Passed)</p>
+        </div>
+        <div class="card" style="align-items: center; justify-content: center; text-align: center;">
+          <h1 style="font-size: 38px; color: var(--primary); font-weight: 800;">53.7 MB</h1>
+          <p style="font-weight: 700; color: var(--emerald);">KharchaBook-v1.0-release.apk</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 14px;">
+        <h3>Automated Test Suites Breakdown</h3>
+        <p>• <b>test/arched_dock_test.dart (2 Tests):</b> Cubic Bezier curve math and 4-tab symmetric alignment.</p>
+        <p>• <b>test/dual_theme_test.dart (1 Test):</b> Runtime switching between Editorial Pastel and OLED Dark modes.</p>
+        <p>• <b>test/widget_test.dart (3 Tests):</b> PKR currency formatting, clean mock repo state, summary math, splash boot.</p>
+        <p>• <b>test/end_to_end_audit_test.dart (6 Tests):</b> Full lifecycle audit: Clean Slate Start -> User SignUp -> Transaction CRUD -> Budget Alerts (80% & 100%) -> Category Spending Shares -> Budget Modification.</p>
+      </div>
+    </div>
+
+    <!-- Slide 12: Challenges & Solutions -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Engineering Highlights</span>
+          <h2 class="slide-title">11. Technical Challenges Faced & Solutions</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 12 / 15</span>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="border-left: 4px solid var(--coral);">
+          <h3 style="color: var(--coral);">Challenge 1: Supabase Email Redirect Trap</h3>
+          <p><b>Problem:</b> Supabase default email confirmation redirected mobile users to localhost:3000, leaving sessions null and blocking RLS expense inserts.</p>
+          <p style="color: var(--emerald); font-weight: 600;"><b>Solution:</b> Created PostgreSQL trigger on_auth_user_auto_confirm setting email_confirmed_at = now(), added Android deep links, and hardened signUp() to acquire active JWT tokens immediately.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--coral);">
+          <h3 style="color: var(--coral);">Challenge 2: Foreign Key Constraint Delay</h3>
+          <p><b>Problem:</b> Inserting an expense right after signup failed if the asynchronous profile creation trigger experienced network latency.</p>
+          <p style="color: var(--emerald); font-weight: 600;"><b>Solution:</b> Implemented profile existence check and fallback upsert in SupabaseExpenseRepository.addExpense() prior to expense insertion.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--coral);">
+          <h3 style="color: var(--coral);">Challenge 3: Test Runner Notification Crashes</h3>
+          <p><b>Problem:</b> Automated test runners threw LateInitializationError when calling NotificationService without active Android platform channels.</p>
+          <p style="color: var(--emerald); font-weight: 600;"><b>Solution:</b> Wrapped all notification methods in non-blocking try/catch handlers, preserving tests and live alerts.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--coral);">
+          <h3 style="color: var(--coral);">Challenge 4: Multi-Theme Vector Scaling</h3>
+          <p><b>Problem:</b> Handcrafted student desk art clipped or distorted across varying phone aspect ratios and dark mode transitions.</p>
+          <p style="color: var(--emerald); font-weight: 600;"><b>Solution:</b> Engineered unclipped CustomPainters with dynamic canvas scaling and 2.2px solid ink stroke styling.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 13: Live Demo Guide -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Viva Preparation</span>
+          <h2 class="slide-title">12. In-Class Live Demonstration Walkthrough</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 13 / 15</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Demo Checklist (Steps 1 – 4)</h3>
+          <p><b>1. App Launch & Session:</b> Launch APK; observe 2s branded splash desk art; demonstrate automatic session routing to dashboard.</p>
+          <p><b>2. Live Expense Creation:</b> Tap arched dock '+' button; enter PKR 380 for 'Campus Canteen Lunch'; pick 'Cafeteria' category; submit and verify real-time deduction.</p>
+          <p><b>3. Search & Category Filter:</b> Type 'Lunch' in search bar; tap 'Cafeteria' chip; demonstrate debounced PostgREST querying and grouped feed.</p>
+          <p><b>4. In-Place Editing & Deletion:</b> Tap existing entry; modify amount from Rs. 380 to Rs. 420; test delete transaction with confirmation safety modal.</p>
+        </div>
+        <div class="card">
+          <h3>Demo Checklist (Steps 5 – 8)</h3>
+          <p><b>5. Visual Analytics & Pace Line:</b> Navigate to Analytics tab; toggle 'Daily' vs 'Weekly' views; showcase safe-pace reference line and spike warnings.</p>
+          <p><b>6. Dot Matrix Breakdown:</b> Inspect tactile circular Dot Matrix chart; review mini category dials for Hostel, Transport, and Food distribution.</p>
+          <p><b>7. Budget Warning Alert:</b> Lower monthly allowance to test 80% and 100% threshold limits; witness heads-up alert banner fire on Android.</p>
+          <p><b>8. Theme Switch & Viva Fallback:</b> Switch to OLED Dark Neo-Fintech in Settings; demonstrate on-demand 'Seed Demo Transactions' for offline checking.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 14: Future Roadmap -->
+    <div class="slide">
+      <div class="slide-header">
+        <div>
+          <span class="uni-badge">Product Roadmap</span>
+          <h2 class="slide-title">13. Future Enhancements & Roadmap</h2>
+        </div>
+        <span style="font-size: 13px; font-weight: 700; color: var(--primary);">Slide 14 / 15</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Near-Term Capabilities</h3>
+          <p><b>1. OCR Canteen Receipt Scanner:</b> On-device Google ML Kit text recognition to photograph paper canteen chits and bookstore receipts to auto-extract amounts.</p>
+          <p><b>2. Shared Hostel Expense Splitting:</b> Roommate group ledger for sharing hostel mess, grocery, and utility costs with automatic settlement calculations.</p>
+          <p><b>3. Monthly Statement Export (PDF/CSV):</b> Downloadable monthly statements with spending graphs for students to share with parents or sponsors.</p>
+        </div>
+        <div class="card">
+          <h3>Platform & Security Enhancements</h3>
+          <p><b>4. Biometric App Authentication:</b> Android BiometricPrompt (fingerprint and face unlock) for instantaneous unlocking without typing passwords.</p>
+          <p><b>5. Recurring Allowance Scheduling:</b> Automatically logs monthly pocket-money deposits on the 1st of every month with push reminders.</p>
+          <p><b>6. Multi-Currency Support:</b> Currency conversion for international university students.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 15: Conclusion -->
+    <div class="slide dark-slide">
+      <div class="slide-header">
+        <span class="uni-badge">Conclusion</span>
+        <span style="font-size: 12px; color: #94a3b8; font-weight: 600;">MAD BS-IT 6A • Assignment 4</span>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+        <span class="badge-pill" style="background: rgba(37,99,235,0.2); color: #93c5fd; width: fit-content;">PROJECT SUMMARY</span>
+        <h1 style="font-size: 44px; font-weight: 800; color: #ffffff; letter-spacing: -1px; margin: 8px 0 12px 0;">KharchaBook: Production-Ready</h1>
+        <p style="font-size: 17px; color: #cbd5e1; max-width: 900px; line-height: 1.45; margin-bottom: 24px;">
+          KharchaBook successfully transforms personal finance tracking for university students into a frictionless, engaging, and proactive experience. With 100% of approved proposal features implemented, verified cloud persistence on Supabase, and zero static analysis errors, the project is fully verified.
+        </p>
+        
+        <div class="grid-2" style="max-height: 180px; gap: 20px;">
+          <div class="card">
+            <h3 style="color: #10b981;">Official Project Links</h3>
+            <p>• <b>GitHub Repository:</b> <a href="https://github.com/D3MONOXXIZZ/kharchabook" style="color: #60a5fa; text-decoration: underline;">github.com/D3MONOXXIZZ/kharchabook</a></p>
+            <p>• <b>Release APK:</b> <a href="https://github.com/D3MONOXXIZZ/kharchabook/releases/tag/v1.1.0" style="color: #60a5fa; text-decoration: underline;">v1.1.0 Release (KharchaBook-v1.0-release.apk)</a></p>
+            <p>• <b>Supabase Cloud:</b> <code>lhfbbuxtuytxtykmkfbw.supabase.co</code> (AWS ap-south-1)</p>
+          </div>
+          <div class="card" style="align-items: center; justify-content: center; text-align: center;">
+            <h2 style="font-size: 24px; color: #60a5fa; margin-bottom: 8px;">Thank You!</h2>
+            <p style="font-size: 14px; color: #cbd5e1;">Questions & Discussion Are Welcome</p>
+            <p style="font-size: 12px; color: #94a3b8; margin-top: 8px;">Zain Kashif & Huraira Minhas • BS-IT 6A</p>
+          </div>
+        </div>
+      </div>
+      <div class="progress-bar-container"><div id="progress-bar-15" style="height: 100%; background: var(--primary); width: 100%;"></div></div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <div id="controls">
+    <button class="nav-btn" onclick="prevSlide()">◀ Previous</button>
+    <div id="slide-indicator">Slide 1 of 15 (Use Left / Right Arrows)</div>
+    <div style="display: flex; gap: 10px;">
+      <button class="nav-btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+      <button class="nav-btn" onclick="nextSlide()" style="background: var(--primary);">Next ▶</button>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const indicator = document.getElementById('slide-indicator');
+    const progressBar = document.getElementById('progress-bar');
+
+    function showSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+      
+      slides[currentSlide].classList.remove('active');
+      currentSlide = index;
+      slides[currentSlide].classList.add('active');
+
+      indicator.textContent = `Slide ${currentSlide + 1} of ${totalSlides} (Use Left / Right Arrows)`;
+      if (progressBar) {
+        progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+      }
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      } else if (e.key === 'Home') {
+        showSlide(0);
+      } else if (e.key === 'End') {
+        showSlide(totalSlides - 1);
+      }
+    });
+  </script>
+</body>
+</html>
